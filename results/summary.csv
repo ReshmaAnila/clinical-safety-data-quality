@@ -1,0 +1,14 @@
+rule_id,severity,rule,table,checked,failed,failed_percent
+01,Critical,Event meets a seriousness criterion but is not flagged as serious,ae,1191,33,2.8
+02,Critical,Death recorded in one table but not in the others,dm,306,0,0.0
+03,Critical,Adverse event belongs to a participant who is not in demographics,ae,1191,0,0.0
+11,Critical,"Placebo participant has an active dose, or the reverse",ex,591,0,0.0
+06,High,Adverse event start date is missing or incomplete,ae,1191,26,2.2
+07,High,Relationship to the study drug is missing,ae,1191,4,0.3
+04,High,Adverse event ends before it starts,ae,1191,0,0.0
+05,High,Adverse event starts after the participant died,ae,1191,0,0.0
+13,High,"Left the study because of an adverse event, but none is recorded",ds,596,0,0.0
+10,Medium,Action taken with the study drug is missing,ae,1191,1191,100.0
+08,Medium,"Same participant, event, start date, end date and severity more than once",ae,1191,230,19.3
+12,Medium,Dosing period has no end date,ex,591,6,1.0
+09,Medium,Event is recorded as resolved but has no end date,ae,1191,0,0.0
