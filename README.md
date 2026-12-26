@@ -6,6 +6,14 @@
 
 An automated framework that runs 13 SQL checks on clinical trial data in the industry-standard SDTM format, using **SQL (DuckDB) and Python**. It covers 254 treated participants and 1,191 adverse event records.
 
+## Why this matters
+
+Drug safety teams act on serious events first. If the "serious" flag is wrong, the most urgent cases sit in the same pile as headaches and mild rashes, and nothing on screen looks broken.
+
+The difficult part was not writing the checks. It was deciding what a failed check means. The 230 possible duplicates looked like an easy clean-up, until comparing their outcomes showed that nearly all were updates to the same event.
+
+**Skills shown:** SQL, DuckDB, Python, designing data quality rules, automated testing, explaining findings to non-technical teams
+
 ## Key finding
 
 **Only 3 of 36 serious adverse event records were flagged as serious.** The other 33 met a standard seriousness criterion, such as hospitalisation or death, but were marked "not serious". They include all three deaths in the study.
