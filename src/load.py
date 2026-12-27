@@ -1,5 +1,7 @@
 """Download the CDISC pilot study files and load them into DuckDB."""
+import time
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import urlretrieve
 
 import duckdb
@@ -16,6 +18,18 @@ TABLES = {
     "ds": "disposition (how each participant left the study)",
     "ex": "exposure (doses given)",
 }
+
+
+def download(url, path, tries=5):
+    """Download a file, waiting and trying again if the site is busy."""
+    for attempt in range(tries):
+        try:
+            urlretrieve(url, path)
+            return
+        except URLError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(5 * 2 ** attempt)
 
 
 def tidy(df):
@@ -39,7 +53,7 @@ def main():
         for name, meaning in TABLES.items():
             path = DATA / f"{name}.xpt"
             if not path.exists():
-                urlretrieve(f"{BASE}{name}.xpt", path)
+                download(f"{BASE}{name}.xpt", path)
             df = tidy(pd.read_sas(path, format="xport", encoding="utf-8"))
             types = {c: "DOUBLE" if pd.api.types.is_numeric_dtype(df[c]) else "VARCHAR"
                      for c in df.columns}
