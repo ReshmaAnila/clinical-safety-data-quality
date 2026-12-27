@@ -44,9 +44,16 @@ Every failing record is listed in [`results/failed_records.csv`](results/failed_
 
 ## How it works
 
+```mermaid
+flowchart LR
+    A[CDISC files] --> B[load.py<br>fix SAS problems]
+    B --> C[(DuckDB)]
+    C --> D[13 SQL rules]
+    D --> E[Summary by severity]
+    D --> F[List of failed records]
 ```
-CDISC files -> src/load.py -> DuckDB -> rules/*.sql -> src/check.py -> results/
-```
+
+When a new version of the data arrives, the same three commands can be run again and the results compared with the last set.
 
 - Each rule is one SQL file that returns only failing records, with its severity at the top. To add a check, add a file.
 - Loading fixes two hidden SAS problems: zero doses are read as 5.4e-79, and missing text arrives as an empty string.
